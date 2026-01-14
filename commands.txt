@@ -1,0 +1,10 @@
+sudo docker run -p 9000:9000 -p 3000:3000 \ \
+  -e ARCHESTRA_QUICKSTART=true \
+  -e ARCHESTRA_AUTH_ADMIN_EMAIL=admin@example.com \
+  -e ARCHESTRA_AUTH_ADMIN_PASSWORD='YOUR_STRONG_PASSWORD' \
+  -e ARCHESTRA_QUICKSTART=true \
+  -e ARCHESTRA_FRONTEND_URL="http://158.160.191.1:3000" \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v archestra-postgres-data:/var/lib/postgresql/data \
+  -v archestra-app-data:/app/data \
+  archestra/platform:latest

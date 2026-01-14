@@ -1,0 +1,18 @@
+services:
+  mcp-mail:
+    image: node:20-alpine
+    container_name: mcp-mail
+    env_file: .env
+    working_dir: /app
+    command: >
+      sh -lc '
+        npm -s -g i supergateway &&
+        npx -y supergateway \
+          --stdio "npx -y mcp-mail-server" \
+          --port 8008 \
+          --ssePath /sse \
+          --messagePath /message
+      '
+    ports:
+      - "127.0.0.1:8008:8008"
+    restart: unless-stopped
